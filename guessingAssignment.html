@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background-color: purple;
+      }
+      /* From Uiverse.io by Spacious74 */ 
+.outer {
+  width: 300px;
+  height: 250px;
+  border-radius: 10px;
+  padding: 1px;
+  background: radial-gradient(circle 230px at 0% 0%, #ffffff, #0c0d0d);
+  position: relative;
+}
+
+.dot {
+  width: 5px;
+  aspect-ratio: 1;
+  position: absolute;
+  background-color: #fff;
+  box-shadow: 0 0 10px #ffffff;
+  border-radius: 100px;
+  z-index: 2;
+  right: 10%;
+  top: 10%;
+  animation: moveDot 6s linear infinite;
+}
+
+@keyframes moveDot {
+  0%,
+  100% {
+    top: 10%;
+    right: 10%;
+  }
+  25% {
+    top: 10%;
+    right: calc(100% - 35px);
+  }
+  50% {
+    top: calc(100% - 30px);
+    right: calc(100% - 35px);
+  }
+  75% {
+    top: calc(100% - 30px);
+    right: 10%;
+  }
+}
+
+.card {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  border: solid 1px #202222;
+  background-size: 20px 20px;
+  background: radial-gradient(circle 280px at 0% 0%, #444444, #0c0d0d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-direction: column;
+  color: #fff;
+}
+.ray {
+  width: 220px;
+  height: 45px;
+  border-radius: 100px;
+  position: absolute;
+  background-color: #c7c7c7;
+  opacity: 0.4;
+  box-shadow: 0 0 50px #fff;
+  filter: blur(10px);
+  transform-origin: 10%;
+  top: 0%;
+  left: 0;
+  transform: rotate(40deg);
+}
+
+.card .text {
+  font-weight: bolder;
+  font-size: 4rem;
+  background: linear-gradient(45deg, #000000 4%, #fff, #000);
+  background-clip: text;
+  color: transparent;
+}
+
+.line {
+  width: 100%;
+  height: 1px;
+  position: absolute;
+  background-color: #2c2c2c;
+}
+.topl {
+  top: 10%;
+  background: linear-gradient(90deg, #888888 30%, #1d1f1f 70%);
+}
+.bottoml {
+  bottom: 10%;
+}
+.leftl {
+  left: 10%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, #747474 30%, #222424 70%);
+}
+.rightl {
+  right: 10%;
+  width: 1px;
+  height: 100%;
+}
+
+      .main-container {
+        background-color: black;
+        display: flex;
+        border-radius: 40px;
+        width: 40%;
+        border: 5px solid red;
+        /* box-shadow: ; */
+
+        height: 60vh;
+        margin: auto;
+        flex-direction: column;
+        animation: borderColorChange 3s linear infinite;
+        align-items: center;
+      }
+      @keyframes borderColorChange {
+        0% {
+          border-color: red;
+        }
+        25% {
+          border-color: blue;
+          border: 5px inset blue;
+        }
+        50% {
+          border-color: green;
+        }
+        75% {
+          border-color: orange;
+          border: 5px inset orange;
+        }
+        100% {
+          border-color: red;
+        }
+      }
+      input {
+        border: 5px solid red;
+
+        /* border: none; */
+        animation: borderColorChange 3s linear infinite;
+        background-color: transparent;
+        color: white;
+      }
+      .head {
+        color: purple;
+      }
+      .checker {
+        height: 70vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      h1 {
+        color: white;
+      }
+      p {
+        color: white;
+      }
+
+      .sparkle-button {
+        background-color: purple;
+        color: white;
+        font-weight: 600;
+        font-size: 20px;
+        border: 2px solid purple;
+        padding: 12px 24px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.4s ease, color 0.4s ease,
+          box-shadow 0.4s ease;
+        animation: pulse 2s infinite;
+      }
+
+      /* Hover effect: background turns white, text turns black */
+      .sparkle-button:hover {
+        background-color: white;
+        color: black;
+        border-color: black;
+        box-shadow: 0 0 15px rgba(128, 0, 128, 0.6);
+      }
+
+      /* Pulse animation */
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0px rgba(128, 0, 128, 0.6);
+        }
+        50% {
+          box-shadow: 0 0 15px rgba(128, 0, 128, 0.6);
+        }
+        100% {
+          box-shadow: 0 0 0px rgba(128, 0, 128, 0.6);
+        }
+      }
+      .sparkle-button::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 200%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transform: skewX(-20deg);
+        animation: shimmer 2s infinite;
+        z-index: 0;
+      }
+
+      @keyframes shimmer {
+        0% {
+          left: -100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+      .welcome {
+        background-color: rgba(0, 0, 0, 0.722);
+        margin: auto;
+        /* animation: borderColorChange 3s linear infinite; */
+        border: 1px solid white;
+        width: 40%;
+        height: 20vh;
+        display: flex;
+        justify-content: center;
+        border-radius: 60px;
+        align-items: center;
+      }
+      .welcomeStyle{
+        background-color: rgba(0, 0, 0, 0.06);
+        display: flex;
+        justify-content: center;
+        height: 15vh;
+        border-radius: 70px;
+        border: 2px inset white;
+        width: 95%;
+        align-items: center;
+
+      }
+    </style>
+  </head>
+  <body>
+    <!-- <h1>Welcome to My Page</h1> -->
+    <div class="welcome">
+      <div class="welcomeStyle">
+      <h1>Welcome to Justin Game Website</h1>
+      </div>
+    </div>
+    <div class="checker">
+      <div class="main-container">
+        <h1 class="head">Let's have some fun</h1>
+        <input type="number" id="inputTag" /> <br />
+        <button onclick="game()" class="sparkle-button">Click</button>
+        <h1 id="outputTag"></h1>
+        <p id="outputTag2"></p>
+        <!-- From Uiverse.io by Spacious74 --> 
+
+
+      </div>
+    </div>
+  </body>
+</html>
+<script>
+  function game() {
+    const inputTag = document.getElementById("inputTag");
+    const outputTag = document.getElementById("outputTag");
+    const outputTag2 = document.getElementById("outputTag2");
+
+    if (inputTag.value.trim() === "") {
+      outputTag.innerHTML = "Please enter a valid input";
+      outputTag2.innerHTML = "";
+    } else {
+      const outputRandom = Math.floor(Math.random() * 10);
+      outputTag2.innerHTML = "The computer guessed: " + outputRandom;
+      if (+inputTag.value === outputRandom) {
+        outputTag.innerHTML = "Right champ💯😜";
+      } 
+      else if (+inputTag.value > '9') {
+        outputTag.innerHTML = 'Input should be 0-9'
+      }
+            else if (+inputTag.value < 0) {
+        outputTag.innerHTML = 'Input should be 0-9'
+      }
+      else {
+        outputTag.innerHTML = "Oops try again😞😞";
+      }
+    }
+  }
+</script>
